@@ -1,38 +1,43 @@
+
 const experiences = [
   {
-    period: "2025 — 2026",
-    role: "GATE Qualified Engineer (CSIT & DSAI)",
-    company: "IIT (Graduate Aptitude Test in Engineering)",
+    period: "2026 — Present",
+    role: "M.Tech – Computer Science & Engineering",
+    company: "National Institute of Technology, Rourkela",
     description:
-      "Achieved a score of 598 in GATE 2026. Previously qualified in two papers for GATE 2025: CSIT (Score: 423) and Data Science & AI (Score: 307). Demonstrates mastery in Algorithms, Compiler Design, and Computer Networks.",
-    technologies: ["React", "TypeScript", "Next.js", "GraphQL"],
+      "Pursuing M.Tech with a specialization in Information Security. Academic coursework includes Machine Learning, Deep Learning, and Computer Security.",
+    technologies: [
+      "Information Security",
+      "Machine Learning",
+      "Deep Learning",
+      "Computer Security",
+    ],
     current: true,
   },
   {
-    period: "2024 - 2025",
-    role: "Machine Learning Specialist",
-    company: "IITM Pravartak",
+    period: "2021 — 2025",
+    role: "B.Tech – Computer Science & Engineering",
+    company:
+      "Shambhunath Institute of Engineering and Technology, AKTU",
     description:
-      "Scored 97% in ML assessment. Specialized in Regression and Decision Trees.",
-    technologies: ["React", "Redux", "Jest", "Cypress"],
-    current: false,
-  },
-  {
-    period: "2023 — 2024",
-    role: "Full Stack Web Development.",
-    company: "SGTech / Apna College",
-    description:
-      "Built MERN applications including Zerodha and Airbnb clones. Learned CI/CD.",
-    technologies: ["React", "Node.js", "MongoDB", "AWS"],
-    current: false,
-  },
-  {
-    period: "2021 — 2023",
-    role: "Programming & CS Foundations.",
-    company: "SIET",
-    description:
-      "Mastered C, Python, and Data Structures. Focused on DBMS and Algorithms.",
-    technologies: ["JavaScript", "PHP", "WordPress", "MySQL"],
+      "Built a strong foundation in Computer Science through coursework in Data Structures and Algorithms, Operating Systems, DBMS, Computer Networks, and Computer Architecture. Also explored full-stack web development through MERN stack projects.",
+    technologies: [
+      "C",
+      "Java",
+      "Python",
+      "DSA",
+      "OS",
+      "DBMS",
+      "Computer Networks",
+      "Computer Architecture",
+      "MERN Stack",
+    ],
+    achievement: {
+      title: "GATE 2026 – Qualified",
+      description:
+        "Achieved a GATE 2026 score of 598 with an All India Rank of 3189.",
+      technologies: ["Score: 598", "AIR: 3189"],
+    },
     current: false,
   },
 ];
@@ -42,7 +47,7 @@ export const Experience = () => {
     <section id="experience" className="py-32 relative overflow-hidden">
       <div
         className="absolute top-1/2 left-1/4 w-96
-       h-96 bg-primary/5 rounded-full blur-3xl -translate-y-1/2"
+        h-96 bg-primary/5 rounded-full blur-3xl -translate-y-1/2"
       />
 
       <div className="container mx-auto px-6 relative z-10">
@@ -50,28 +55,28 @@ export const Experience = () => {
         <div className="max-w-3xl mb-16">
           <span
             className="text-secondary-foreground text-sm
-           font-medium tracking-wider uppercase animate-fade-in"
+            font-medium tracking-wider uppercase animate-fade-in"
           >
-            Career Journey
+            Academic Journey
           </span>
+
           <h2
             className="text-4xl md:text-5xl font-bold
-           mt-4 mb-6 animate-fade-in animation-delay-100
+            mt-4 mb-6 animate-fade-in animation-delay-100
             text-secondary-foreground"
           >
-            Experience that{" "}
+            Education &{" "}
             <span className="font-serif italic font-normal text-white">
-              {" "}
-              speaks volumes.
+              Achievements.
             </span>
           </h2>
 
           <p
             className="text-muted-foreground
-           animate-fade-in animation-delay-200"
+            animate-fade-in animation-delay-200"
           >
-            A timeline of my professional growth, from curious beginner to
-            senior engineer leading teams and building products at scale.
+            My academic journey, technical foundation, and achievements
+            in Computer Science and Engineering.
           </p>
         </div>
 
@@ -79,7 +84,6 @@ export const Experience = () => {
         <div className="relative">
           <div className="timeline-glow absolute left-0 md:left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-primary/70 via-primary/30 to-transparent md:-translate-x-1/2 shadow-[0_0_25px_rgba(32,178,166,0.8)]" />
 
-          {/* Experience Items */}
           <div className="space-y-12">
             {experiences.map((exp, idx) => (
               <div
@@ -102,17 +106,23 @@ export const Experience = () => {
                       : "md:col-start-2 md:pl-16"
                   }`}
                 >
-                  <div
-                    className={`glass p-6 rounded-2xl border border-primary/30 hover:border-primary/50 transition-all duration-500`}
-                  >
+                  <div className="glass p-6 rounded-2xl border border-primary/30 hover:border-primary/50 transition-all duration-500">
                     <span className="text-sm text-primary font-medium">
                       {exp.period}
                     </span>
-                    <h3 className="text-xl font-semibold mt-2">{exp.role}</h3>
-                    <p className="text-muted-foreground">{exp.company}</p>
+
+                    <h3 className="text-xl font-semibold mt-2">
+                      {exp.role}
+                    </h3>
+
+                    <p className="text-muted-foreground">
+                      {exp.company}
+                    </p>
+
                     <p className="text-sm text-muted-foreground mt-4">
                       {exp.description}
                     </p>
+
                     <div
                       className={`flex flex-wrap gap-2 mt-4 ${
                         idx % 2 === 0 ? "md:justify-end" : ""
@@ -127,6 +137,36 @@ export const Experience = () => {
                         </span>
                       ))}
                     </div>
+
+                    {/* GATE Achievement */}
+                    {exp.achievement && (
+                      <div className="mt-6 pt-5 border-t border-primary/20">
+                        <h4 className="text-base font-semibold text-primary">
+                          {exp.achievement.title}
+                        </h4>
+
+                        <p className="text-sm text-muted-foreground mt-2">
+                          {exp.achievement.description}
+                        </p>
+
+                        <div
+                          className={`flex flex-wrap gap-2 mt-3 ${
+                            idx % 2 === 0 ? "md:justify-end" : ""
+                          }`}
+                        >
+                          {exp.achievement.technologies.map(
+                            (tech, techIdx) => (
+                              <span
+                                key={techIdx}
+                                className="px-3 py-1 bg-surface text-xs rounded-full text-muted-foreground"
+                              >
+                                {tech}
+                              </span>
+                            )
+                          )}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>

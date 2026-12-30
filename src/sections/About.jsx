@@ -1,28 +1,35 @@
-import { Code2, Lightbulb, Rocket, Users } from "lucide-react";
+
+import {
+  Code2,
+  Cpu,
+  GraduationCap,
+  Lightbulb,
+} from "lucide-react";
 
 const highlights = [
   {
     icon: Code2,
-    title: "Clean Code",
+    title: "Problem Solving",
     description:
-      "Writing maintainable, scalable code that stands the test of time.",
+      "Strengthening logical thinking through Data Structures, Algorithms, and regular coding practice.",
   },
   {
-    icon: Rocket,
-    title: "Performance",
+    icon: Cpu,
+    title: "Computer Systems",
     description:
-      "Optimizing for speed and delivering lightning-fast user experiences.",
+      "Exploring computer architecture, operating systems, memory management, and low-level programming.",
   },
   {
-    icon: Users,
-    title: "Collaboration",
-    description: "Working closely with teams to bring ideas to life.",
+    icon: GraduationCap,
+    title: "Academic Journey",
+    description:
+      "Pursuing M.Tech in Computer Science and Engineering at NIT Rourkela, with an interest in Information Security.",
   },
   {
     icon: Lightbulb,
-    title: "Innovation",
+    title: "Hands-on Development",
     description:
-      "Staying ahead with the latest technologies and best practices.",
+      "Applying computer science concepts through projects using Java, C, Python, and web technologies.",
   },
 ];
 
@@ -40,54 +47,59 @@ export const About = () => {
             </div>
 
             <h2 className="text-4xl md:text-5xl font-bold leading-tight animate-fade-in animation-delay-100 text-secondary-foreground">
-              Building the future,
+              Curious about technology,
               <span className="font-serif italic font-normal text-white">
-                {" "}
-                one component at a time.
+                {" "}focused on building and learning.
               </span>
             </h2>
 
             <div className="space-y-4 text-muted-foreground animate-fade-in animation-delay-200">
               <p>
-                I'm a passionate software engineer crafting digital products that make a difference. My
-                journey started with a curiosity for how things work on the web,
-                and it has evolved into a deep expertise in modern frontend
-                technologies.
+                I'm Abhinav Singh, currently pursuing M.Tech in
+                Computer Science and Engineering at NIT Rourkela.
+                My academic interests include Information Security,
+                Machine Learning, and Computer Systems.
               </p>
+
               <p>
-                I specialize in React, Next.js, and TypeScript, building
-                everything from sleek landing pages to complex enterprise
-                applications. My approach combines technical excellence with a
-                keen eye for design and user experience.
+                I enjoy working with Data Structures and Algorithms
+                and exploring how computers work at a deeper level,
+                particularly operating systems, computer architecture,
+                and memory management.
               </p>
+
               <p>
-                When I'm not coding, you'll find me exploring new technologies,
-                contributing to open-source projects, or sharing knowledge with
-                the developer community.
+                I believe in learning by building. Projects like
+                CacheLab, a CPU cache simulator, and MiniShell,
+                a Unix-like shell written in C, allow me to turn
+                theoretical concepts into practical implementations.
               </p>
             </div>
 
             <div className="glass rounded-2xl p-6 glow-border animate-fade-in animation-delay-300">
               <p className="text-lg font-medium italic text-foreground">
-                "My mission is to create digital experiences that are not just
-                functional, but truly delightful — products that users love to
-                use and developers love to maintain."
+                "Strong fundamentals. Practical implementation.
+                Continuous improvement."
               </p>
             </div>
           </div>
 
-          {/* Right Column - Hilights */}
+          {/* Right Column - Highlights */}
           <div className="grid sm:grid-cols-2 gap-6">
             {highlights.map((item, idx) => (
               <div
-                key={idx}
-                className="glass p-6 rounded-2xl animate-fade-in"
+                key={item.title}
+                className="glass p-6 rounded-2xl animate-fade-in hover:border-primary/40 transition-all duration-300"
                 style={{ animationDelay: `${(idx + 1) * 100}ms` }}
               >
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 hover:bg-primary/20">
+                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 hover:bg-primary/20 transition-colors">
                   <item.icon className="w-6 h-6 text-primary" />
                 </div>
-                <h3 className="text-lg font-semibold mb-2">{item.title}</h3>
+
+                <h3 className="text-lg font-semibold mb-2">
+                  {item.title}
+                </h3>
+
                 <p className="text-sm text-muted-foreground">
                   {item.description}
                 </p>
